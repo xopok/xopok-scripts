@@ -3,6 +3,9 @@
 import os
 import sys
 import json
+import syslog
+
+syslog.openlog("rtl_433-sdr", syslog.LOG_PID, syslog.LOG_DAEMON)
 
 for line in sys.stdin:
   try:
@@ -24,8 +27,6 @@ for line in sys.stdin:
     with open(filename, 'w') as f:
       f.write("%s %s\n" % (hum, temp))
 
-  except:
-    print("Error handling %s" % line)
-    with open('/dev/shm/sdr-errors', 'a+') as f:
-      f.write("%s" % line)
+  except Exception:
+    syslog.syslog(syslog.LOG_WARNING, "Unhandled RF packet: %s" % line.strip())
     continue
