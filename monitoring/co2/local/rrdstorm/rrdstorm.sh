@@ -43,7 +43,7 @@ RRDTOOL="${RRDTOOL:-/usr/bin/rrdtool}"
 RRDUPDATE=/usr/bin/rrdupdate
 RRDDATA=/var/lib/rrd/storj
 RRDOUTPUT="${RRDOUTPUT:-/dev/shm/rrd.img}"
-FORCEGRAPH=no
+FORCEGRAPH=
 
 #-------------------------------------------------------------------
 # data definition: Average system load
@@ -1049,7 +1049,7 @@ for N in "$@"; do
 				IMGBASE=$(echo "${RRDgGRAPH[$P]}"|cut -d'|' -f2)
 				TITLE=$(echo "${RRDgGRAPH[$P]}"|cut -d'|' -f3)" @ \"$H\":\"$M\""
 				EXTRA=$(echo "${RRDgGRAPH[$P]}"|cut -d'|' -f5)
-				[ ! -z "$FORCEGRAPH" ] && {
+				[ "$FORCEGRAPH" = "yes" ] && {
 					RET=1
 				} || {
 					COND=$(echo "${RRDgGRAPH[$P]}"|cut -d'|' -f4)
@@ -1091,7 +1091,7 @@ for N in "$@"; do
 				IMGBASE=$(echo "${RRDgGRAPH[$P]}"|cut -d'|' -f2)
 				TITLE=$(echo "${RRDgGRAPH[$P]}"|cut -d'|' -f3)
 				EXTRA=$(echo "${RRDgGRAPH[$P]}"|cut -d'|' -f5)
-				[ ! -z "$FORCEGRAPH" ] && {
+				[ "$FORCEGRAPH" = "yes" ] && {
 					RET=1
 				} || {
 					COND=$(echo "${RRDgGRAPH[$P]}"|cut -d'|' -f4)
