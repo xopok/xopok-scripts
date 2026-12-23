@@ -718,8 +718,30 @@ RRA:MIN:0.5:1d:10y
 RRDuSRC[7]="tcpu:thdd:tssd"
 RRDuVAL[7]='
 TCPU=$(cat /sys/class/thermal/thermal_zone0/temp | awk "{printf \"%.1f\", \$1/1000}")
-THDD1=$(smartctl --nocheck=standby -d sat -A /dev/disk/by-id/wwn-0x5000cca28de6971f | grep "Celsius" | awk "{print \$10;}")
-THDD2=$(smartctl --nocheck=standby -d sat -A /dev/disk/by-id/wwn-0x5000cca264d3b9b0 | grep "Celsius" | awk "{print \$10;}")
+# THDD1=$(smartctl --nocheck=standby -d sat -A /dev/disk/by-id/wwn-0x5000cca28de6971f | grep "Celsius" | awk "{print \$10;}")
+# THDD2=$(smartctl --nocheck=standby -d sat -A /dev/disk/by-id/wwn-0x5000cca264d3b9b0 | grep "Celsius" | awk "{print \$10;}")
+
+GetTemp() {
+    local ID=$1
+    local DEV_NAME=$(readlink /dev/disk/by-id/$ID | sed "s,.*/,,")
+    # Get total sectors read + written (fields 3 and 7 in /sys/block/sdX/stat)
+    local CURRENT_IO=$(awk "{print \$3+\$7}" /sys/block/$DEV_NAME/stat)
+    local LAST_IO_FILE="/dev/shm/last_io_${DEV_NAME}"
+    local LAST_IO=$(cat $LAST_IO_FILE 2>/dev/null || echo 0)
+
+    if [ "$CURRENT_IO" != "$LAST_IO" ]; then
+        # Drive was active! Get temp and update last seen IO
+        echo "$CURRENT_IO" > "$LAST_IO_FILE"
+        smartctl --nocheck=standby -d sat -A /dev/disk/by-id/$ID | grep "Celsius" | awk "{print \$10}"
+    else
+        # Drive was idle, return Unknown
+        echo "U"
+    fi
+}
+
+THDD1=$(GetTemp "wwn-0x5000cca28de6971f")
+THDD2=$(GetTemp "wwn-0x5000cca264d3b9b0")
+
 echo "${TCPU}:${THDD1:-U}:${THDD2:-U}"
 '
 RRDgUM[7]='Temperature'
