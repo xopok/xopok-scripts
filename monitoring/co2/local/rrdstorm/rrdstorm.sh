@@ -254,10 +254,12 @@ else
   echo "U U"
 fi
 }
-HUMTEMPINT=$(Calc /dev/shm/sdr-Nexus-TH-95-1)
-HUMTEMPOUT=$(Calc /dev/shm/sdr-Nexus-TH-83-2)
-HUMTEMPOUT2=$(Calc /dev/shm/sdr-Nexus-TH-48-2)
-HUMTEMPKID=$(Calc /dev/shm/sdr-Nexus-TH-101-3)
+HUMTEMPINT=$(Calc /dev/shm/sdr-Nexus-TH-100-1)
+# West
+HUMTEMPOUT=$(Calc /dev/shm/sdr-Nexus-TH-32-2)
+# East
+HUMTEMPOUT2=$(Calc /dev/shm/sdr-Nexus-TH-170-2)
+HUMTEMPKID=$(Calc /dev/shm/sdr-Nexus-TH-100-3)
 HUMTEMP=`echo ${HUMTEMPINT} ${HUMTEMPOUT} ${HUMTEMPOUT2} ${HUMTEMPKID}`
 HUMCONV=$(echo "$HUMTEMP"| awk "{print \$3\" \"\$4\" \"\$8}")
 #echo $HUMTEMP > /tmp/conv
