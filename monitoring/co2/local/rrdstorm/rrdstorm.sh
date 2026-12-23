@@ -240,10 +240,12 @@ RRA:MIN:0.5:1d:10y
 RRDuSRC[2]="co2:co2kid:humint:tempint:humout:tempout:humout2:tempout2:humkid:tempkid:humconv"
 RRDuVAL[2]='
 #CO2LEVEL=U #`/home/vlysenkov/xopok-scripts/monitoring/co2/local/k30.py -t 1 -d ttyS0 | tee /dev/shm/co2level.tmp && mv -f /dev/shm/co2level.tmp /dev/shm/co2level`
-CO2LEVEL=`sudo -u vlysenkov ssh -o ConnectTimeout=2 -o ServerAliveInterval=2 -ServerAliveCountMax=2 -l pi 192.168.50.13 "[ -f /tmp/k30.upd ] || ( cd /home/pi/xopok-scripts; git stash>/dev/null; git pull>/dev/null; touch /tmp/k30.upd; ) ; /home/pi/xopok-scripts/monitoring/co2/local/k30.py -t 1" || echo "U"`
-CO2KID=`sudo -u vlysenkov ssh -o ConnectTimeout=2 -o ServerAliveInterval=2 -ServerAliveCountMax=2 -l pi 192.168.50.14 "/home/pi/xopok-scripts/monitoring/co2/local/k30.py -t 3 -d ttyS0" || echo "U"`
-CO2KID=`[ $CO2KID -eq 0 ] && echo "U" || echo $CO2KID`
-#sudo -u vlysenkov rsync -ax -e "ssh -o ConnectTimeout=2 -o ServerAliveInterval=2 -ServerAliveCountMax=2" "pi@192.168.50.13:/dev/shm/sdr*" /dev/shm/
+# Retired K-30 CO2 sensors (replaced by Sonoff AirGuard CO2 via Matter)
+#CO2LEVEL=`sudo -u vlysenkov ssh -o ConnectTimeout=2 -o ServerAliveInterval=2 -ServerAliveCountMax=2 -l pi 192.168.50.13 "[ -f /tmp/k30.upd ] || ( cd /home/pi/xopok-scripts; git stash>/dev/null; git pull>/dev/null; touch /tmp/k30.upd; ) ; /home/pi/xopok-scripts/monitoring/co2/local/k30.py -t 1" || echo "U"`
+#CO2KID=`sudo -u vlysenkov ssh -o ConnectTimeout=2 -o ServerAliveInterval=2 -ServerAliveCountMax=2 -l pi 192.168.50.14 "/home/pi/xopok-scripts/monitoring/co2/local/k30.py -t 3 -d ttyS0" || echo "U"`
+#CO2KID=`[ $CO2KID -eq 0 ] && echo "U" || echo $CO2KID`
+CO2LEVEL="U"
+CO2KID="U"
 Calc()
 {
 if [ -f "$1" ] && [ `stat --format=%Y $1` -ge $(( `date +%s` - 120 )) ]; then
