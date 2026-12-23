@@ -1,8 +1,14 @@
 [Unit]
 Description=rtl_433 receiver Service
+# Wait for the filesystem and network to be ready
+After=local-fs.target network.target
 
 [Service]
-ExecStart=/home/vlysenkov/xopok-scripts/monitoring/co2/local/sdr.sh
+# Run as your user so it has permissions for your scripts
+#User=vlysenkov
+#Group=vlysenkov
+WorkingDirectory=/home/vlysenkov/xopok-scripts/monitoring/co2/local/
+ExecStart=/bin/sh /home/vlysenkov/xopok-scripts/monitoring/co2/local/sdr.sh
 StandardOutput=null
 Restart=always
 RestartSec=5
