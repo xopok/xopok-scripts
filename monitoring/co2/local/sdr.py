@@ -57,11 +57,16 @@ class SensorTracker:
         self._load_state(t0)
 
         # Give all configured sensors a full STALE_SEC grace window on startup.
+        self.started_at: float = t0
         self.last_seen: dict[str, float] = {slot: t0 for slot in self.sensors}
-        self.meta: dict[str, dict] = {}
+        self.meta: dict[str, object] = {"_started_at": int(t0)}
         self._unknown_seen: dict[str, list[tuple[float, float]]] = {}  # "ch:id" -> [(ts, temp)]
         self._ambiguous_warned: dict[str, float] = {}
         self._last_neighbor_save: float = t0
+        try:
+            _atomic_write(self.meta_file, json.dumps(self.meta, indent=2, sort_keys=True) + "\n")
+        except Exception:
+            pass
 
     def _load_state(self, now: float) -> None:
         if os.path.exists(self.state_file):
