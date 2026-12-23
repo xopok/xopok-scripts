@@ -1060,6 +1060,9 @@ for N in "$@"; do
 			VAL=$(eval "${RRDuVAL[$N]}")
 			echo "Updating ($N) $RRDFILE with $VAL .."
 			UpdateRRD "$RRDFILE" "${RRDuSRC[$N]}" "$VAL"
+			if [ "$N" = "2" ] && [ -x /home/vlysenkov/homeassistant/publish_sensors.py ]; then
+				/home/vlysenkov/homeassistant/publish_sensors.py "$VAL" || true
+			fi
 		;;
 		help)
 			echo "Usage: rrdstorm {create|update|graph|graph_cron[s h d w m y]} 0 1 2 .."
