@@ -868,7 +868,8 @@ RRDuSRC[9]="ar:arm:ars:aw:awm:aws:cr:crm:crs:cw:cwm:cws"
 #echo U:U:U:U:U:U
 RRDuVAL[9]='
 echo -n $(cat /sys/block/`readlink /dev/disk/by-id/wwn-0x5000cca2a1f3cc93 | sed "s,.*/,,"`/stat | awk "{print \$1\":\"\$2\":\"\$3\":\"\$5\":\"\$6\":\"\$7}"):
-echo    $(cat /sys/block/`readlink /dev/disk/by-id/wwn-0x5000cca295e13211 | sed "s,.*/,,"`/stat | awk "{print \$1\":\"\$2\":\"\$3\":\"\$5\":\"\$6\":\"\$7}")
+# Removed 4th HDD (wwn-0x5000cca295e13211, pulled for off-site backup)
+echo "U:U:U:U:U:U"
 '
 RRDgUM[9]='hdd3 <-- requests/s --> hdd4'
 RRDgLIST[9]="54 56 57 58 59"
