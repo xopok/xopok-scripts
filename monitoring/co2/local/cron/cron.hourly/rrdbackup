@@ -1,6 +1,0 @@
-#!/bin/sh
-
-RRDDATA=/dev/shm/rrd.db
-RRDBACKUP=/var/lib/rrd/co2
-
-rsync -avxq --delete $RRDDATA/ $RRDBACKUP/
